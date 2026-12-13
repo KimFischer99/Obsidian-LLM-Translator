@@ -313,6 +313,7 @@ export class TranslationPopup {
 
 	private showAt(rect: DOMRect, document: Document): void {
 		this.moveTo(document);
+		this.rootEl.toggleClass("pdf-ollama-translator-popup--rss-modal", Boolean(document.querySelector(".rss-modal")));
 		this.lastRect = rect;
 		this.rootEl.show();
 		this.positionNear(rect);

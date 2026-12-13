@@ -18,7 +18,7 @@
 	line-height: var(--pdf-ollama-translator-line-height, 1.6);
 }
 
-body:has(.rss-modal) > .pdf-ollama-translator-popup {
+.pdf-ollama-translator-popup--rss-modal {
 	z-index: calc(var(--layer-modal) + 1);
 }
 
