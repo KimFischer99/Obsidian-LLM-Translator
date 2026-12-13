@@ -50,7 +50,7 @@ export class PdfSelectionReader {
 	readSelection(document: Document = activeDocument): PdfTextSelection | null {
 		const settings = this.getSettings();
 		const activeContext = settings.translationScope === "global"
-			? this.getActiveContainer()
+			? this.getActiveContainer(document)
 			: this.getActivePdfContainer();
 		if (!activeContext) {
 			return null;
@@ -120,7 +120,17 @@ export class PdfSelectionReader {
 		};
 	}
 
-	private getActiveContainer(): ActiveSelectionContainer | null {
+	private getActiveContainer(document: Document): ActiveSelectionContainer | null {
+		const selection = document.getSelection();
+		if (selection && selection.rangeCount > 0 && !selection.isCollapsed) {
+			const ancestor = selection.getRangeAt(0).commonAncestorContainer;
+			const element = ancestor.instanceOf(Element) ? ancestor : ancestor.parentElement;
+			const rssContent = element?.closest<HTMLElement>(".rss-modal .rss-content");
+			if (rssContent) {
+				return { container: rssContent };
+			}
+		}
+
 		// Try PDF first
 		const pdfContainer = this.getActivePdfContainer();
 		if (pdfContainer) {

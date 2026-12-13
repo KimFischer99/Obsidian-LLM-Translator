@@ -24,6 +24,7 @@ import {
 } from "../src/translatorService";
 import { TranslationCache, buildCacheKey, normalizeCacheText } from "../src/translationCache";
 import type { PdfOllamaTranslatorSettings, TranslationRequest } from "../src/types";
+import "./rss-selection.test";
 
 Object.defineProperty(globalThis, "window", { value: globalThis, configurable: true });
 

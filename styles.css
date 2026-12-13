@@ -18,6 +18,10 @@
 	line-height: var(--pdf-ollama-translator-line-height, 1.6);
 }
 
+body:has(.rss-modal) > .pdf-ollama-translator-popup {
+	z-index: calc(var(--layer-modal) + 1);
+}
+
 .pdf-ollama-translator-popup--actions-only {
 	min-width: 0;
 	min-height: 0;
